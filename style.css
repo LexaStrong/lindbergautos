@@ -627,6 +627,22 @@ footer {
     color: var(--primary);
 }
 
+.footer-socials a:hover {
+    color: var(--primary);
+}
+
+/* Scroll Reveal Effect */
+.card:not(.hero) {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.card.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* Animations */
 .animate-up {
     opacity: 0;

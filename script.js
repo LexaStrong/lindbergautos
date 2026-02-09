@@ -33,23 +33,26 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     });
 });
 
-// Simple reveal animations on scroll
-const observerOptions = {
-    threshold: 0.1
-};
+// Custom Scroll Reveal Effect
+function addRevealEffect(elements) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        },
+        { threshold: 0.1 }
+    );
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('animate-up');
-            observer.unobserve(entry.target);
-        }
+    elements.forEach((element) => {
+        observer.observe(element);
     });
-}, observerOptions);
+}
 
-document.querySelectorAll('.animate-on-scroll').forEach(el => {
-    observer.observe(el);
-});
+const elementsToReveal = document.querySelectorAll('.card:not(.hero)');
+addRevealEffect(elementsToReveal);
 
 // Contact form handling
 const contactForm = document.getElementById('contact-form');
@@ -91,10 +94,9 @@ if (viewMoreBtn && extraInventory) {
             viewMoreBtn.innerHTML = 'View Less Vehicles <i class="fas fa-chevron-up"></i>';
             viewMoreBtn.classList.add('active');
 
-            // Re-trigger scroll animations for newly shown items
-            document.querySelectorAll('#extra-inventory .animate-on-scroll').forEach(el => {
-                observer.observe(el);
-            });
+            // Re-trigger reveal effect for newly shown items
+            const newCards = document.querySelectorAll('#extra-inventory .card');
+            addRevealEffect(newCards);
         } else {
             extraInventory.classList.add('extra-hidden');
             viewMoreBtn.innerHTML = 'View More Vehicles <i class="fas fa-chevron-down"></i>';
